@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Write Post - BlogCraft</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <meta name="description" content="Create and publish your stories with BlogCraft's distraction-free writing studio. Rich text editor with auto-save, preview, and professional publishing tools.">
+  
+  <script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fblogcraft9329back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body class="bg-background">
+    <!-- Smart Header Navigation -->
+    <header class="bg-white shadow-soft sticky top-0 z-50" id="main-header">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="homepage.php" class="flex items-center space-x-2">
+                        <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                        <span class="text-xl font-bold text-primary">BlogCraft</span>
+                        <a href="homepage.php" class="flex items-center space-x-2"></a>
+                    </a>
+                </div>
+
+                <!-- Writing Tools -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <button type="button" id="save-draft-btn" class="text-secondary-600 hover:text-primary transition-smooth px-3 py-2 rounded-lg">
+                        <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3-3m0 0l-3 3m3-3v12"/>
+                        </svg>
+                        Save Draft
+                    </button>
+                    <button type="button" id="preview-btn" class="text-secondary-600 hover:text-primary transition-smooth px-3 py-2 rounded-lg">
+                        <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                        </svg>
+                        Preview
+                    </button>
+                    <button type="button" id="distraction-free-btn" class="text-secondary-600 hover:text-primary transition-smooth px-3 py-2 rounded-lg" title="Distraction-free mode">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="browse_posts.html" class="text-secondary-600 hover:text-primary transition-smooth">Browse</a>
+                    <a href="author_dashboard.html" class="text-secondary-600 hover:text-primary transition-smooth">Dashboard</a>
+                    <a href="user_profile.html" class="text-secondary-600 hover:text-primary transition-smooth">Profile</a>
+                    <button type="button" id="publish-btn" class="btn-primary">Publish</button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button type="button" class="text-secondary-600 hover:text-primary p-2" aria-label="Open menu">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Writing Interface -->
+    <main class="flex-1 bg-background">
+        <!-- Writing Toolbar -->
+        <div class="bg-white border-b border-secondary-200 py-3" id="writing-toolbar">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between">
+                    <!-- Formatting Tools -->
+                    <div class="flex items-center space-x-2">
+                        <div class="flex items-center space-x-1 border-r border-secondary-200 pr-3">
+                            <button type="button" class="p-2 text-secondary-600 hover:text-primary hover:bg-secondary-100 rounded transition-smooth" title="Bold" data-format="bold">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M15.6 10.79c.97-.67 1.65-1.77 1.65-2.79 0-2.26-1.75-4-4-4H7v14h7.04c2.09 0 3.71-1.7 3.71-3.79 0-1.52-.86-2.82-2.15-3.42zM10 6.5h3c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-3v-3zm3.5 9H10v-3h3.5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5z"/>
+                                </svg>
+                            </button>
+                            <button type="button" class="p-2 text-secondary-600 hover:text-primary hover:bg-secondary-100 rounded transition-smooth" title="Italic" data-format="italic">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M10 4v3h2.21l-3.42 8H6v3h8v-3h-2.21l3.42-8H18V4z"/>
+                                </svg>
+                            </button>
+                            <button type="button" class="p-2 text-secondary-600 hover:text-primary hover:bg-secondary-100 rounded transition-smooth" title="Underline" data-format="underline">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 17c3.31 0 6-2.69 6-6V3h-2.5v8c0 1.93-1.57 3.5-3.5 3.5S8.5 12.93 8.5 11V3H6v8c0 3.31 2.69 6 6 6zm-7 2v2h14v-2H5z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        
+                        <div class="flex items-center space-x-1 border-r border-secondary-200 pr-3">
+                            <button type="button" class="p-2 text-secondary-600 hover:text-primary hover:bg-secondary-100 rounded transition-smooth" title="Heading 1" data-format="h1">
+                                <span class="text-sm font-semibold">H1</span>
+                            </button>
+                            <button type="button" class="p-2 text-secondary-600 hover:text-primary hover:bg-secondary-100 rounded transition-smooth" title="Heading 2" data-format="h2">
+                                <span class="text-sm font-semibold">H2</span>
+                            </button>
+                            <button type="button" class="p-2 text-secondary-600 hover:text-primary hover:bg-secondary-100 rounded transition-smooth" title="Quote" data-format="quote">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="flex items-center space-x-1 border-r border-secondary-200 pr-3">
+                            <button type="button" class="p-2 text-secondary-600 hover:text-primary hover:bg-secondary-100 rounded transition-smooth" title="Bullet List" data-format="ul">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M4 10.5c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5 1.5-.67 1.5-1.5-.67-1.5-1.5-1.5zm0-6c-.83 0-1.5.67-1.5 1.5S3.17 7.5 4 7.5 5.5 6.83 5.5 6 4.83 4.5 4 4.5zm0 12c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5 1.5-.67 1.5-1.5-.67-1.5-1.5-1.5zM7 19h14v-2H7v2zm0-6h14v-2H7v2zm0-8v2h14V5H7z"/>
+                                </svg>
+                            </button>
+                            <button type="button" class="p-2 text-secondary-600 hover:text-primary hover:bg-secondary-100 rounded transition-smooth" title="Numbered List" data-format="ol">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M2 17h2v.5H3v1h1v.5H2v1h3v-4H2v1zm1-9h1V4H2v1h1v3zm-1 3h1.8L2 13.1v.9h3v-1H3.2L5 10.9V10H2v1zm5-6v2h14V5H7zm0 14h14v-2H7v2zm0-6h14v-2H7v2z"/>
+                                </svg>
+                            </button>
+                            <button type="button" class="p-2 text-secondary-600 hover:text-primary hover:bg-secondary-100 rounded transition-smooth" title="Link" data-format="link">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <button type="button" class="p-2 text-secondary-600 hover:text-primary hover:bg-secondary-100 rounded transition-smooth" title="Add Image" id="image-upload-btn">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Word Count & Stats -->
+                    <div class="flex items-center space-x-4 text-sm text-secondary-500">
+                        <span id="word-count">0 words</span>
+                        <span id="reading-time">0 min read</span>
+                        <span id="auto-save-status" class="text-success-500 hidden">
+                            <svg class="w-4 h-4 inline mr-1" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Saved
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Writing Canvas -->
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="bg-white rounded-xl shadow-soft min-h-screen">
+                <!-- Post Meta -->
+                <div class="p-8 border-b border-secondary-200">
+                    <input type="text" 
+                           id="post-title" 
+                           placeholder="Enter your post title..." 
+                           class="w-full text-3xl font-bold text-text-primary placeholder-secondary-400 border-none focus:ring-0 focus:outline-none resize-none"
+                           style="background: transparent;">
+                    
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <input type="text" 
+                               id="post-tags" 
+                               placeholder="Add tags (comma separated)..." 
+                               class="flex-1 min-w-64 text-sm text-secondary-600 placeholder-secondary-400 border-none focus:ring-0 focus:outline-none"
+                               style="background: transparent;">
+                    </div>
+                </div>
+
+                <!-- Editor Area -->
+                <div class="relative">
+                    <div id="editor-container" class="p-8">
+                        <div id="editor" 
+                             contenteditable="true" 
+                             class="min-h-96 text-lg text-text-primary leading-relaxed focus:outline-none"
+                             data-placeholder="Start writing your story..."
+                             style="line-height: 1.8;">
+                        </div>
+                    </div>
+
+                    <!-- Floating Selection Toolbar -->
+                    <div id="selection-toolbar" class="absolute bg-secondary-700 text-white rounded-lg shadow-elevated px-3 py-2 hidden z-10">
+                        <div class="flex items-center space-x-2">
+                            <button type="button" class="p-1 hover:bg-secondary-600 rounded" data-format="bold" title="Bold">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M15.6 10.79c.97-.67 1.65-1.77 1.65-2.79 0-2.26-1.75-4-4-4H7v14h7.04c2.09 0 3.71-1.7 3.71-3.79 0-1.52-.86-2.82-2.15-3.42zM10 6.5h3c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-3v-3zm3.5 9H10v-3h3.5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5z"/>
+                                </svg>
+                            </button>
+                            <button type="button" class="p-1 hover:bg-secondary-600 rounded" data-format="italic" title="Italic">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M10 4v3h2.21l-3.42 8H6v3h8v-3h-2.21l3.42-8H18V4z"/>
+                                </svg>
+                            </button>
+                            <button type="button" class="p-1 hover:bg-secondary-600 rounded" data-format="link" title="Link">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image Upload Drop Zone -->
+                <div id="image-drop-zone" class="hidden border-2 border-dashed border-primary-300 rounded-lg p-8 m-8 text-center bg-primary-50">
+                    <svg class="w-12 h-12 text-primary-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                    </svg>
+                    <p class="text-primary-600 font-medium">Drop images here or click to upload</p>
+                    <p class="text-sm text-primary-500 mt-2">Supports JPG, PNG, GIF up to 10MB</p>
+                    <input type="file" id="image-input" class="hidden" accept="image/*" multiple>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Preview Modal -->
+    <div id="preview-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-xl shadow-elevated max-w-4xl w-full max-h-screen overflow-y-auto">
+                <div class="flex items-center justify-between p-6 border-b border-secondary-200">
+                    <h2 class="text-xl font-semibold text-text-primary">Preview</h2>
+                    <button type="button" id="close-preview" class="text-secondary-600 hover:text-primary transition-smooth">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+                <div id="preview-content" class="p-8">
+                    <!-- Preview content will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Publish Modal -->
+    <div id="publish-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-xl shadow-elevated max-w-lg w-full">
+                <div class="p-6 border-b border-secondary-200">
+                    <h2 class="text-xl font-semibold text-text-primary">Publish Post</h2>
+                </div>
+                <div class="p-6 space-y-6">
+                    <!-- SEO Settings -->
+                    <div>
+                        <label for="meta-description" class="block text-sm font-medium text-text-primary mb-2">Meta Description</label>
+                        <textarea id="meta-description" 
+                                  rows="3" 
+                                  class="input-field resize-none" 
+                                  placeholder="Brief description for search engines and social media..."
+                                  maxlength="160"></textarea>
+                        <p class="text-xs text-secondary-500 mt-1">0/160 characters</p>
+                    </div>
+
+                    <!-- Publishing Options -->
+                    <div>
+                        <label class="block text-sm font-medium text-text-primary mb-3">Publishing Options</label>
+                        <div class="space-y-3">
+                            <label class="flex items-center">
+                                <input type="radio" name="publish-option" value="now" class="text-primary focus:ring-primary" checked>
+                                <span class="ml-3 text-sm text-text-primary">Publish now</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="publish-option" value="schedule" class="text-primary focus:ring-primary">
+                                <span class="ml-3 text-sm text-text-primary">Schedule for later</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="publish-option" value="draft" class="text-primary focus:ring-primary">
+                                <span class="ml-3 text-sm text-text-primary">Save as draft</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Schedule Date (hidden by default) -->
+                    <div id="schedule-options" class="hidden">
+                        <label for="publish-date" class="block text-sm font-medium text-text-primary mb-2">Publish Date</label>
+                        <input type="datetime-local" id="publish-date" class="input-field">
+                    </div>
+
+                    <!-- Social Preview -->
+                    <div>
+                        <label class="block text-sm font-medium text-text-primary mb-3">Social Media Preview</label>
+                        <div class="border border-secondary-200 rounded-lg p-4 bg-surface">
+                            <div class="flex space-x-3">
+                                <img src="https://images.unsplash.com/photo-1643881079052-11e752e3ae16" 
+                                     alt="Social media preview thumbnail showing laptop and coffee cup"
+                                     class="w-16 h-16 rounded-lg object-cover"
+                                     loading="lazy"
+                                     onerror="this.src='https://images.pexels.com/photos/7376/startup-photos.jpg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;">
+                                <div class="flex-1">
+                                    <h4 class="font-medium text-text-primary text-sm" id="social-title">Your Post Title</h4>
+                                    <p class="text-xs text-secondary-600 mt-1" id="social-description">Your meta description will appear here...</p>
+                                    <p class="text-xs text-secondary-500 mt-1">blogcraft.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-end space-x-3 p-6 border-t border-secondary-200">
+                    <button type="button" id="cancel-publish" class="btn-secondary">Cancel</button>
+                    <button type="button" id="confirm-publish" class="btn-primary">Publish Post</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden File Input -->
+    <input type="file" id="hidden-file-input" class="hidden" accept="image/*" multiple>
+
+    <!-- Keyboard Shortcuts Help -->
+    <div id="shortcuts-help" class="fixed bottom-4 right-4 bg-white rounded-lg shadow-elevated p-4 hidden z-40 max-w-sm">
+        <h3 class="font-semibold text-text-primary mb-3">Keyboard Shortcuts</h3>
+        <div class="space-y-2 text-sm">
+            <div class="flex justify-between">
+                <span class="text-secondary-600">Bold</span>
+                <kbd class="bg-secondary-100 px-2 py-1 rounded text-xs">Ctrl+B</kbd>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-secondary-600">Italic</span>
+                <kbd class="bg-secondary-100 px-2 py-1 rounded text-xs">Ctrl+I</kbd>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-secondary-600">Save</span>
+                <kbd class="bg-secondary-100 px-2 py-1 rounded text-xs">Ctrl+S</kbd>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-secondary-600">Preview</span>
+                <kbd class="bg-secondary-100 px-2 py-1 rounded text-xs">Ctrl+P</kbd>
+            </div>
+        </div>
+        <button type="button" id="close-shortcuts" class="absolute top-2 right-2 text-secondary-400 hover:text-secondary-600">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Help Button -->
+    <button type="button" id="help-btn" class="fixed bottom-4 left-4 bg-secondary-600 hover:bg-secondary-700 text-white p-3 rounded-full shadow-elevated transition-smooth z-40" title="Keyboard shortcuts">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+    </button>
+
+    <script>
+        // Auto-save functionality
+        let autoSaveTimer;
+        const editor = document.getElementById('editor');
+        const titleInput = document.getElementById('post-title');
+        const tagsInput = document.getElementById('post-tags');
+        const wordCountEl = document.getElementById('word-count');
+        const readingTimeEl = document.getElementById('reading-time');
+        const autoSaveStatus = document.getElementById('auto-save-status');
+
+        // Word count and reading time calculation
+        function updateStats() {
+            const text = editor.innerText || '';
+            const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+            const readingTime = Math.max(1, Math.ceil(words / 200));
+            
+            wordCountEl.textContent = `${words} words`;
+            readingTimeEl.textContent = `${readingTime} min read`;
+        }
+
+        // Auto-save function
+        function autoSave() {
+            const content = {
+                title: titleInput.value,
+                content: editor.innerHTML,
+                tags: tagsInput.value,
+                timestamp: new Date().toISOString()
+            };
+            
+            localStorage.setItem('blogcraft-draft', JSON.stringify(content));
+            autoSaveStatus.classList.remove('hidden');
+            setTimeout(() => autoSaveStatus.classList.add('hidden'), 2000);
+        }
+
+        // Load saved draft
+        function loadDraft() {
+            const saved = localStorage.getItem('blogcraft-draft');
+            if (saved) {
+                const content = JSON.parse(saved);
+                titleInput.value = content.title || '';
+                editor.innerHTML = content.content || '';
+                tagsInput.value = content.tags || '';
+                updateStats();
+            }
+        }
+
+        // Initialize editor
+        editor.addEventListener('input', () => {
+            updateStats();
+            clearTimeout(autoSaveTimer);
+            autoSaveTimer = setTimeout(autoSave, 2000);
+        });
+
+        titleInput.addEventListener('input', () => {
+            clearTimeout(autoSaveTimer);
+            autoSaveTimer = setTimeout(autoSave, 2000);
+        });
+
+        tagsInput.addEventListener('input', () => {
+            clearTimeout(autoSaveTimer);
+            autoSaveTimer = setTimeout(autoSave, 2000);
+        });
+
+        // Placeholder handling
+        editor.addEventListener('focus', function() {
+            if (this.innerHTML === '') {
+                this.innerHTML = '';
+            }
+        });
+
+        editor.addEventListener('blur', function() {
+            if (this.innerHTML === '') {
+                this.innerHTML = '';
+            }
+        });
+
+        // Format text
+        function formatText(command, value = null) {
+            document.execCommand(command, false, value);
+            editor.focus();
+        }
+
+        // Toolbar formatting
+        document.querySelectorAll('[data-format]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const format = btn.dataset.format;
+                
+                switch(format) {
+                    case 'h1':
+                        formatText('formatBlock', 'h1');
+                        break;
+                    case 'h2':
+                        formatText('formatBlock', 'h2');
+                        break;
+                    case 'quote':
+                        formatText('formatBlock', 'blockquote');
+                        break;
+                    case 'ul':
+                        formatText('insertUnorderedList');
+                        break;
+                    case 'ol':
+                        formatText('insertOrderedList');
+                        break;
+                    case 'link':
+                        const url = prompt('Enter URL:');
+                        if (url) formatText('createLink', url);
+                        break;
+                    default:
+                        formatText(format);
+                }
+            });
+        });
+
+        // Preview functionality
+        document.getElementById('preview-btn').addEventListener('click', () => {
+            const previewContent = document.getElementById('preview-content');
+            previewContent.innerHTML = `
+                <h1 class="text-3xl font-bold text-text-primary mb-4">${titleInput.value || 'Untitled Post'}</h1>
+                <div class="prose prose-lg max-w-none">${editor.innerHTML || '<p class="text-secondary-500">No content yet...</p>'}</div>
+            `;
+            document.getElementById('preview-modal').classList.remove('hidden');
+        });
+
+        document.getElementById('close-preview').addEventListener('click', () => {
+            document.getElementById('preview-modal').classList.add('hidden');
+        });
+
+        // Publish functionality
+        document.getElementById('publish-btn').addEventListener('click', () => {
+            document.getElementById('social-title').textContent = titleInput.value || 'Your Post Title';
+            document.getElementById('publish-modal').classList.remove('hidden');
+        });
+
+        document.getElementById('cancel-publish').addEventListener('click', () => {
+            document.getElementById('publish-modal').classList.add('hidden');
+        });
+
+        document.getElementById('confirm-publish').addEventListener('click', () => {
+            alert('Post published successfully!');
+            document.getElementById('publish-modal').classList.add('hidden');
+            // Clear draft after publishing
+            localStorage.removeItem('blogcraft-draft');
+        });
+
+        // Schedule options toggle
+        document.querySelectorAll('input[name="publish-option"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                const scheduleOptions = document.getElementById('schedule-options');
+                if (e.target.value === 'schedule') {
+                    scheduleOptions.classList.remove('hidden');
+                } else {
+                    scheduleOptions.classList.add('hidden');
+                }
+            });
+        });
+
+        // Meta description character count
+        document.getElementById('meta-description').addEventListener('input', (e) => {
+            const count = e.target.value.length;
+            const counter = e.target.nextElementSibling;
+            counter.textContent = `${count}/160 characters`;
+            
+            // Update social preview
+            document.getElementById('social-description').textContent = 
+                e.target.value || 'Your meta description will appear here...';
+        });
+
+        // Distraction-free mode
+        document.getElementById('distraction-free-btn').addEventListener('click', () => {
+            const header = document.getElementById('main-header');
+            const toolbar = document.getElementById('writing-toolbar');
+            
+            header.classList.toggle('hidden');
+            toolbar.classList.toggle('hidden');
+            
+            if (header.classList.contains('hidden')) {
+                document.body.classList.add('distraction-free');
+            } else {
+                document.body.classList.remove('distraction-free');
+            }
+        });
+
+        // Help shortcuts
+        document.getElementById('help-btn').addEventListener('click', () => {
+            document.getElementById('shortcuts-help').classList.toggle('hidden');
+        });
+
+        document.getElementById('close-shortcuts').addEventListener('click', () => {
+            document.getElementById('shortcuts-help').classList.add('hidden');
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey || e.metaKey) {
+                switch(e.key) {
+                    case 'b':
+                        e.preventDefault();
+                        formatText('bold');
+                        break;
+                    case 'i':
+                        e.preventDefault();
+                        formatText('italic');
+                        break;
+                    case 's':
+                        e.preventDefault();
+                        autoSave();
+                        break;
+                    case 'p':
+                        e.preventDefault();
+                        document.getElementById('preview-btn').click();
+                        break;
+                }
+            }
+        });
+
+        // Image upload
+        document.getElementById('image-upload-btn').addEventListener('click', () => {
+            document.getElementById('hidden-file-input').click();
+        });
+
+        document.getElementById('hidden-file-input').addEventListener('change', (e) => {
+            const files = e.target.files;
+            for (let file of files) {
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        const img = `<img src="${e.target.result}" alt="Uploaded image" class="max-w-full h-auto rounded-lg my-4">`;
+                        document.execCommand('insertHTML', false, img);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            }
+        });
+
+        // Drag and drop for images
+        editor.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            document.getElementById('image-drop-zone').classList.remove('hidden');
+        });
+
+        editor.addEventListener('drop', (e) => {
+            e.preventDefault();
+            document.getElementById('image-drop-zone').classList.add('hidden');
+            
+            const files = e.dataTransfer.files;
+            for (let file of files) {
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        const img = `<img src="${e.target.result}" alt="Dropped image" class="max-w-full h-auto rounded-lg my-4">`;
+                        document.execCommand('insertHTML', false, img);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            }
+        });
+
+        // Load draft on page load
+        loadDraft();
+        updateStats();
+    </script>
+
+    <style>
+        .distraction-free {
+            background: #fefefe;
+        }
+        
+        #editor:empty:before {
+            content: attr(data-placeholder);
+            color: #94A3B8;
+            pointer-events: none;
+        }
+        
+        #editor:focus:before {
+            content: '';
+        }
+        
+        .prose h1 { @apply text-3xl font-bold text-text-primary mb-4; }
+        .prose h2 { @apply text-2xl font-semibold text-text-primary mb-3; }
+        .prose p { @apply text-lg text-text-primary mb-4 leading-relaxed; }
+        .prose blockquote { @apply border-l-4 border-primary pl-4 italic text-secondary-600 my-4; }
+        .prose ul { @apply list-disc list-inside mb-4; }
+        .prose ol { @apply list-decimal list-inside mb-4; }
+        .prose a { @apply text-primary hover:text-primary-700 underline; }
+        .prose img { @apply max-w-full h-auto rounded-lg my-4; }
+    </style>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

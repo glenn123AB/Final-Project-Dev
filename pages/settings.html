@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - BlogCraft</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <meta name="description" content="Manage your BlogCraft account settings, privacy controls, and customization preferences. Configure notifications, themes, security, and more.">
+  
+<body class="bg-background">
+    <!-- Smart Header Navigation -->
+    <header class="bg-white shadow-soft sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="homepage.php" class="flex items-center space-x-2">
+                        <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                        <span class="text-xl font-bold text-primary">BlogCraft</span>
+                        <a href="homepage.php" class="flex items-center space-x-2"></a>
+                    </a>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="hidden md:flex flex-1 max-w-lg mx-8">
+                    <div class="relative w-full">
+                        <input type="search" 
+                               placeholder="Search posts, authors, topics..." 
+                               class="input-field pl-10 pr-4"
+                               aria-label="Search content">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <svg class="h-5 w-5 text-secondary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="browse_posts.html" class="text-secondary-600 hover:text-primary transition-smooth">Browse</a>
+                    <a href="write_post.html" class="text-secondary-600 hover:text-primary transition-smooth">Write</a>
+                    <a href="author_dashboard.html" class="text-secondary-600 hover:text-primary transition-smooth">Dashboard</a>
+                    <a href="user_profile.html" class="btn-secondary">Profile</a>
+                    <a href="settings.html" class="btn-primary">Settings</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button type="button" class="text-secondary-600 hover:text-primary p-2" aria-label="Open menu">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Settings Page Header -->
+    <section class="bg-gradient-to-br from-primary-50 to-accent-50 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl font-bold text-text-primary mb-4">Account Settings</h1>
+                <p class="text-lg text-secondary-600 max-w-2xl mx-auto">
+                    Manage your preferences, privacy settings, and customize your BlogCraft experience
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Settings Content -->
+    <section class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                <!-- Settings Sidebar -->
+                <div class="lg:col-span-1">
+                    <nav class="space-y-2" aria-label="Settings navigation">
+                        <a href="#profile" class="flex items-center px-4 py-3 text-primary bg-primary-50 rounded-lg font-medium">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                            </svg>
+                            Profile Settings
+                        </a>
+                        <a href="#privacy" class="flex items-center px-4 py-3 text-secondary-600 hover:text-primary hover:bg-primary-50 rounded-lg transition-smooth">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            </svg>
+                            Privacy & Security
+                        </a>
+                        <a href="#notifications" class="flex items-center px-4 py-3 text-secondary-600 hover:text-primary hover:bg-primary-50 rounded-lg transition-smooth">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5v-5zM4.868 19.718A10.97 10.97 0 0112 22a10.97 10.97 0 017.132-2.282M6 18a6 6 0 1012 0v-3a6 6 0 00-12 0v3z"/>
+                            </svg>
+                            Notifications
+                        </a>
+                        <a href="#appearance" class="flex items-center px-4 py-3 text-secondary-600 hover:text-primary hover:bg-primary-50 rounded-lg transition-smooth">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v12a4 4 0 004 4h4a2 2 0 002-2V5z"/>
+                            </svg>
+                            Appearance
+                        </a>
+                        <a href="#account" class="flex items-center px-4 py-3 text-secondary-600 hover:text-primary hover:bg-primary-50 rounded-lg transition-smooth">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            Account Management
+                        </a>
+                    </nav>
+                </div>
+
+                <!-- Settings Content Area -->
+                <div class="lg:col-span-3">
+                    <!-- Profile Settings Section -->
+                    <div id="profile" class="mb-12">
+                        <div class="card">
+                            <div class="flex items-center justify-between mb-6">
+                                <h2 class="text-2xl font-bold text-text-primary">Profile Settings</h2>
+                                <button class="btn-primary">Save Changes</button>
+                            </div>
+
+                            <!-- Profile Photo Upload -->
+                            <div class="mb-8">
+  <label class="block text-sm font-medium text-text-primary mb-4">Profile Photo</label>
+  <div class="flex items-center space-x-6">
+    <div class="relative">
+      <img 
+        src="https://images.unsplash.com/photo-1702346249859-34db7962e153" 
+        alt="Current profile photo of user Sarah Chen"
+        class="w-20 h-20 rounded-full object-cover"
+        loading="lazy"
+        onerror="this.src='https://images.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png'; this.onerror=null;"
+      >
+      <button 
+        type="button"
+        class="absolute -bottom-1 -right-1 bg-primary text-white rounded-full p-1 hover:bg-primary-700 transition-smooth"
+        aria-label="Edit profile photo"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+        </svg>
+      </button>
+    </div>
+
+    <div>
+      <!-- Hidden file input -->
+      <input 
+        id="profile-photo-input" 
+        type="file" 
+        accept="image/png,image/jpeg,image/gif"
+        class="hidden"
+      >
+
+      <!-- Visible custom upload button -->
+      <button 
+        type="button" 
+        id="upload-photo-btn" 
+        class="btn-secondary mb-2"
+      >
+        Upload New Photo
+      </button>
+
+      <p class="text-sm text-secondary-500">
+        JPG, PNG or GIF. Max size 5MB.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- JS to trigger file explorer -->
+<script>
+  document.getElementById('upload-photo-btn').addEventListener('click', () => {
+    document.getElementById('profile-photo-input').click();
+  });
+
+  // Optional: preview image immediately after upload
+  document.getElementById('profile-photo-input').addEventListener('change', (event) => {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        document.querySelector('img[alt^="Current profile photo"]').src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+</script>
+
+                            <!-- Profile Form -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="firstName" class="block text-sm font-medium text-text-primary mb-2">First Name</label>
+                                    <input type="text" id="firstName" value="Sarah" class="input-field">
+                                </div>
+                                <div>
+                                    <label for="lastName" class="block text-sm font-medium text-text-primary mb-2">Last Name</label>
+                                    <input type="text" id="lastName" value="Chen" class="input-field">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label for="email" class="block text-sm font-medium text-text-primary mb-2">Email Address</label>
+                                    <input type="email" id="email" value="sarah.chen@example.com" class="input-field">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label for="bio" class="block text-sm font-medium text-text-primary mb-2">Bio</label>
+                                    <textarea id="bio" rows="4" class="input-field" placeholder="Tell readers about yourself...">Technology journalist passionate about innovation and the future of work. Writing about remote collaboration, digital transformation, and emerging tech trends.</textarea>
+                                </div>
+                                <div>
+                                    <label for="website" class="block text-sm font-medium text-text-primary mb-2">Website</label>
+                                    <input type="url" id="website" value="https://sarahchen.tech" class="input-field">
+                                </div>
+                                <div>
+                                    <label for="location" class="block text-sm font-medium text-text-primary mb-2">Location</label>
+                                    <input type="text" id="location" value="San Francisco, CA" class="input-field">
+                                </div>
+                            </div>
+
+                            <!-- Social Media Links -->
+                            <div class="mt-8">
+                                <h3 class="text-lg font-semibold text-text-primary mb-4">Social Media Links</h3>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="twitter" class="block text-sm font-medium text-text-primary mb-2">Twitter</label>
+                                        <input type="url" id="twitter" value="https://twitter.com/sarahchen" class="input-field">
+                                    </div>
+                                    <div>
+                                        <label for="linkedin" class="block text-sm font-medium text-text-primary mb-2">LinkedIn</label>
+                                        <input type="url" id="linkedin" value="https://linkedin.com/in/sarahchen" class="input-field">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Privacy & Security Section -->
+                    <div id="privacy" class="mb-12">
+                        <div class="card">
+                            <h2 class="text-2xl font-bold text-text-primary mb-6">Privacy & Security</h2>
+
+                            <!-- Profile Visibility -->
+                            <div class="mb-8">
+                                <h3 class="text-lg font-semibold text-text-primary mb-4">Profile Visibility</h3>
+                                <div class="space-y-4">
+                                    <label class="flex items-center">
+                                        <input type="radio" name="profileVisibility" value="public" checked class="text-primary focus:ring-primary">
+                                        <span class="ml-3">
+                                            <span class="font-medium text-text-primary">Public Profile</span>
+                                            <span class="block text-sm text-secondary-500">Anyone can view your profile and posts</span>
+                                        </span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="radio" name="profileVisibility" value="limited" class="text-primary focus:ring-primary">
+                                        <span class="ml-3">
+                                            <span class="font-medium text-text-primary">Limited Profile</span>
+                                            <span class="block text-sm text-secondary-500">Only registered users can view your profile</span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Password Security -->
+                            <div class="mb-8">
+                                <h3 class="text-lg font-semibold text-text-primary mb-4">Password & Security</h3>
+                                <div class="space-y-4">
+                                    <button class="btn-secondary">Change Password</button>
+                                    <div class="flex items-center justify-between p-4 bg-surface rounded-lg">
+                                        <div>
+                                            <span class="font-medium text-text-primary">Two-Factor Authentication</span>
+                                            <p class="text-sm text-secondary-500">Add an extra layer of security to your account</p>
+                                        </div>
+                                        <label class="relative inline-flex items-center cursor-pointer">
+                                            <input type="checkbox" class="sr-only peer">
+                                            <div class="w-11 h-6 bg-secondary-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Data & Privacy -->
+                            <div class="mb-8">
+                                <h3 class="text-lg font-semibold text-text-primary mb-4">Data & Privacy</h3>
+                                <div class="space-y-4">
+                                    <div class="flex items-center justify-between p-4 bg-surface rounded-lg">
+                                        <div>
+                                            <span class="font-medium text-text-primary">Show Email to Other Users</span>
+                                            <p class="text-sm text-secondary-500">Allow other users to see your email address</p>
+                                        </div>
+                                        <label class="relative inline-flex items-center cursor-pointer">
+                                            <input type="checkbox" class="sr-only peer">
+                                            <div class="w-11 h-6 bg-secondary-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                        </label>
+                                    </div>
+                                    <div class="flex items-center justify-between p-4 bg-surface rounded-lg">
+                                        <div>
+                                            <span class="font-medium text-text-primary">Analytics & Tracking</span>
+                                            <p class="text-sm text-secondary-500">Help us improve by sharing usage data</p>
+                                        </div>
+                                        <label class="relative inline-flex items-center cursor-pointer">
+                                            <input type="checkbox" checked class="sr-only peer">
+                                            <div class="w-11 h-6 bg-secondary-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Active Sessions -->
+                            <div>
+                                <h3 class="text-lg font-semibold text-text-primary mb-4">Active Sessions</h3>
+                                <div class="space-y-3">
+                                    <div class="flex items-center justify-between p-4 bg-surface rounded-lg">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="w-10 h-10 bg-primary-100 rounded-lg flex items-center justify-center">
+                                                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                                </svg>
+                                            </div>
+                                            <div>
+                                                <p class="font-medium text-text-primary">MacBook Pro - Chrome</p>
+                                                <p class="text-sm text-secondary-500">San Francisco, CA • Current session</p>
+                                            </div>
+                                        </div>
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success-100 text-success-800">Active</span>
+                                    </div>
+                                    <div class="flex items-center justify-between p-4 bg-surface rounded-lg">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="w-10 h-10 bg-secondary-100 rounded-lg flex items-center justify-center">
+                                                <svg class="w-5 h-5 text-secondary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                                                </svg>
+                                            </div>
+                                            <div>
+                                                <p class="font-medium text-text-primary">iPhone - Safari</p>
+                                                <p class="text-sm text-secondary-500">San Francisco, CA • 2 hours ago</p>
+                                            </div>
+                                        </div>
+                                        <button class="text-error hover:text-error-600 text-sm font-medium">Revoke</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notifications Section -->
+                    <div id="notifications" class="mb-12">
+                        <div class="card">
+                            <h2 class="text-2xl font-bold text-text-primary mb-6">Notification Preferences</h2>
+
+                            <!-- Email Notifications -->
+                            <div class="mb-8">
+                                <h3 class="text-lg font-semibold text-text-primary mb-4">Email Notifications</h3>
+                                <div class="space-y-4">
+                                    <div class="flex items-center justify-between p-4 bg-surface rounded-lg">
+                                        <div>
+                                            <span class="font-medium text-text-primary">New Comments</span>
+                                            <p class="text-sm text-secondary-500">Get notified when someone comments on your posts</p>
+                                        </div>
+                                        <label class="relative inline-flex items-center cursor-pointer">
+                                            <input type="checkbox" checked class="sr-only peer">
+                                            <div class="w-11 h-6 bg-secondary-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                        </label>
+                                    </div>
+                                    <div class="flex items-center justify-between p-4 bg-surface rounded-lg">
+                                        <div>
+                                            <span class="font-medium text-text-primary">New Followers</span>
+                                            <p class="text-sm text-secondary-500">Get notified when someone follows you</p>
+                                        </div>
+                                        <label class="relative inline-flex items-center cursor-pointer">
+                                            <input type="checkbox" checked class="sr-only peer">
+                                            <div class="w-11 h-6 bg-secondary-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                        </label>
+                                    </div>
+                                    <div class="flex items-center justify-between p-4 bg-surface rounded-lg">
+                                        <div>
+                                            <span class="font-medium text-text-primary">Weekly Digest</span>
+                                            <p class="text-sm text-secondary-500">Weekly summary of your post performance</p>
+                                        </div>
+                                        <label class="relative inline-flex items-center cursor-pointer">
+                                            <input type="checkbox" class="sr-only peer">
+                                            <div class="w-11 h-6 bg-secondary-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                        </label>
+                                    </div>
+                                    <div class="flex items-center justify-between p-4 bg-surface rounded-lg">
+                                        <div>
+                                            <span class="font-medium text-text-primary">Platform Updates</span>
+                                            <p class="text-sm text-secondary-500">News about new features and improvements</p>
+                                        </div>
+                                        <label class="relative inline-flex items-center cursor-pointer">
+                                            <input type="checkbox" checked class="sr-only peer">
+                                            <div class="w-11 h-6 bg-secondary-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Push Notifications -->
+                            <div>
+                                <h3 class="text-lg font-semibold text-text-primary mb-4">Push Notifications</h3>
+                                <div class="space-y-4">
+                                    <div class="flex items-center justify-between p-4 bg-surface rounded-lg">
+                                        <div>
+                                            <span class="font-medium text-text-primary">Browser Notifications</span>
+                                            <p class="text-sm text-secondary-500">Receive notifications in your browser</p>
+                                        </div>
+                                        <label class="relative inline-flex items-center cursor-pointer">
+                                            <input type="checkbox" class="sr-only peer">
+                                            <div class="w-11 h-6 bg-secondary-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Appearance Section -->
+                    <div id="appearance" class="mb-12">
+                        <div class="card">
+                            <h2 class="text-2xl font-bold text-text-primary mb-6">Appearance & Display</h2>
+
+                            <!-- Theme Selection -->
+                            <div class="mb-8">
+                                <h3 class="text-lg font-semibold text-text-primary mb-4">Theme</h3>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <label class="relative cursor-pointer">
+                                        <input type="radio" name="theme" value="light" checked class="sr-only peer">
+                                        <div class="p-4 border-2 border-secondary-200 rounded-lg peer-checked:border-primary peer-checked:bg-primary-50 transition-all">
+                                            <div class="w-full h-20 bg-white rounded border mb-3 flex items-center justify-center">
+                                                <svg class="w-8 h-8 text-accent" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                                    <path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.697 7.757a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 00-1.061 1.06l1.59 1.591z"/>
+                                                </svg>
+                                            </div>
+                                            <span class="font-medium text-text-primary">Light</span>
+                                        </div>
+                                    </label>
+                                    <label class="relative cursor-pointer">
+                                        <input type="radio" name="theme" value="dark" class="sr-only peer">
+                                        <div class="p-4 border-2 border-secondary-200 rounded-lg peer-checked:border-primary peer-checked:bg-primary-50 transition-all">
+                                            <div class="w-full h-20 bg-secondary-700 rounded border mb-3 flex items-center justify-center">
+                                                <svg class="w-8 h-8 text-secondary-300" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                                    <path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 003.463-.69.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 01.818.162z" clip-rule="evenodd"/>
+                                                </svg>
+                                            </div>
+                                            <span class="font-medium text-text-primary">Dark</span>
+                                        </div>
+                                    </label>
+                                    <label class="relative cursor-pointer">
+                                        <input type="radio" name="theme" value="auto" class="sr-only peer">
+                                        <div class="p-4 border-2 border-secondary-200 rounded-lg peer-checked:border-primary peer-checked:bg-primary-50 transition-all">
+                                            <div class="w-full h-20 bg-gradient-to-r from-white to-secondary-700 rounded border mb-3 flex items-center justify-center">
+                                                <svg class="w-8 h-8 text-secondary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                                </svg>
+                                            </div>
+                                            <span class="font-medium text-text-primary">Auto</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Reading Preferences -->
+                            <div class="mb-8">
+                                <h3 class="text-lg font-semibold text-text-primary mb-4">Reading Preferences</h3>
+                                <div class="space-y-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-text-primary mb-2">Font Size</label>
+                                        <select class="input-field">
+                                            <option>Small</option>
+                                            <option selected>Medium</option>
+                                            <option>Large</option>
+                                            <option>Extra Large</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-text-primary mb-2">Reading Width</label>
+                                        <select class="input-field">
+                                            <option>Narrow</option>
+                                            <option selected>Comfortable</option>
+                                            <option>Wide</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Language & Region -->
+                            <div>
+                                <h3 class="text-lg font-semibold text-text-primary mb-4">Language & Region</h3>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-text-primary mb-2">Language</label>
+                                        <select class="input-field">
+                                            <option selected>English (US)</option>
+                                            <option>English (UK)</option>
+                                            <option>Spanish</option>
+                                            <option>French</option>
+                                            <option>German</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-text-primary mb-2">Timezone</label>
+                                        <select class="input-field">
+                                            <option selected>Pacific Time (PT)</option>
+                                            <option>Eastern Time (ET)</option>
+                                            <option>Central Time (CT)</option>
+                                            <option>Mountain Time (MT)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Account Management Section -->
+                    <div id="account" class="mb-12">
+                        <div class="card">
+                            <h2 class="text-2xl font-bold text-text-primary mb-6">Account Management</h2>
+
+                            <!-- Data Export -->
+                            <div class="mb-8">
+                                <h3 class="text-lg font-semibold text-text-primary mb-4">Data Export</h3>
+                                <div class="p-4 bg-surface rounded-lg">
+                                    <p class="text-secondary-600 mb-4">Download a copy of your data including posts, comments, and profile information.</p>
+                                    <button class="btn-secondary">Request Data Export</button>
+                                </div>
+                            </div>
+
+                            <!-- API Access -->
+                            <div class="mb-8">
+                                <h3 class="text-lg font-semibold text-text-primary mb-4">API Access</h3>
+                                <div class="p-4 bg-surface rounded-lg">
+                                    <p class="text-secondary-600 mb-4">Generate API keys for third-party integrations and custom applications.</p>
+                                    <div class="flex space-x-3">
+                                        <button class="btn-secondary">Generate API Key</button>
+                                        <button class="btn-secondary">View Documentation</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Danger Zone -->
+                            <div class="border border-error-200 rounded-lg p-6 bg-error-50">
+                                <h3 class="text-lg font-semibold text-error-700 mb-4">Danger Zone</h3>
+                                <div class="space-y-4">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <span class="font-medium text-error-700">Deactivate Account</span>
+                                            <p class="text-sm text-error-600">Temporarily disable your account. You can reactivate it anytime.</p>
+                                        </div>
+                                        <button class="px-4 py-2 border border-error-300 text-error-700 rounded-lg hover:bg-error-100 transition-smooth">Deactivate</button>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <span class="font-medium text-error-700">Delete Account</span>
+                                            <p class="text-sm text-error-600">Permanently delete your account and all associated data. This cannot be undone.</p>
+                                        </div>
+                                        <button class="px-4 py-2 bg-error text-white rounded-lg hover:bg-error-600 transition-smooth">Delete Account</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-secondary-700 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                        <span class="text-xl font-bold">BlogCraft</span>
+                    </div>
+                    <p class="text-secondary-300 mb-4 max-w-md">
+                        Empowering writers and readers through a platform that celebrates quality content and meaningful connections.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="javascript:void(0)" class="text-secondary-400 hover:text-white transition-smooth" aria-label="Follow us on Twitter">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-secondary-400 hover:text-white transition-smooth" aria-label="Follow us on LinkedIn">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
+                                <circle cx="4" cy="4" r="2"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-secondary-400 hover:text-white transition-smooth" aria-label="Follow us on Facebook">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Platform</h3>
+                    <ul class="space-y-2">
+                        <li><a href="write_post.html" class="text-secondary-300 hover:text-white transition-smooth">Write</a></li>
+                        <li><a href="browse_posts.html" class="text-secondary-300 hover:text-white transition-smooth">Browse</a></li>
+                        <li><a href="author_dashboard.html" class="text-secondary-300 hover:text-white transition-smooth">Dashboard</a></li>
+                        <li><a href="user_profile.html" class="text-secondary-300 hover:text-white transition-smooth">Profile</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="javascript:void(0)" class="text-secondary-300 hover:text-white transition-smooth">Help Center</a></li>
+                        <li><a href="javascript:void(0)" class="text-secondary-300 hover:text-white transition-smooth">Writing Guide</a></li>
+                        <li><a href="javascript:void(0)" class="text-secondary-300 hover:text-white transition-smooth">Community</a></li>
+                        <li><a href="settings.html" class="text-secondary-300 hover:text-white transition-smooth">Settings</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-secondary-600 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-secondary-400">© 2025 BlogCraft. All Rights Reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="javascript:void(0)" class="text-secondary-400 hover:text-white transition-smooth">Privacy Policy</a>
+                    <a href="javascript:void(0)" class="text-secondary-400 hover:text-white transition-smooth">Terms of Service</a>
+                    <a href="javascript:void(0)" class="text-secondary-400 hover:text-white transition-smooth">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>
